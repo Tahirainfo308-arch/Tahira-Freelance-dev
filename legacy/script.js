@@ -5,14 +5,12 @@
   var navToggle = document.getElementById('navToggle');
   var nav = document.getElementById('primaryNav');
 
-  /* Header shadow on scroll */
   function onScroll() {
     header.classList.toggle('is-scrolled', window.scrollY > 12);
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* Mobile navigation */
   function closeNav() {
     nav.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
@@ -33,7 +31,6 @@
     if (e.key === 'Escape') closeNav();
   });
 
-  /* Highlight the current section in the navigation */
   var navLinks = {};
   nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
     navLinks[a.getAttribute('href').slice(1)] = a;
@@ -56,49 +53,34 @@
     });
   }
 
-  /* Scroll reveal */
-  var revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-    revealItems.forEach(function (item) { revealObserver.observe(item); });
-  } else {
-    revealItems.forEach(function (item) { item.classList.add('is-visible'); });
-  }
-
-  /* Project filtering */
   var chips = document.querySelectorAll('.chip');
   var projects = document.querySelectorAll('.project-card');
 
+  function setFilter(filter) {
+    chips.forEach(function (chip) {
+      var isOn = chip.getAttribute('data-filter') === filter;
+      chip.classList.toggle('is-on', isOn);
+      chip.setAttribute('aria-pressed', String(isOn));
+    });
+
+    projects.forEach(function (project) {
+      project.hidden = !(filter === 'all' || project.getAttribute('data-cat') === filter);
+    });
+  }
+
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var filter = chip.getAttribute('data-filter');
-
-      chips.forEach(function (c) {
-        var isOn = c === chip;
-        c.classList.toggle('is-on', isOn);
-        c.setAttribute('aria-pressed', String(isOn));
-      });
-
-      projects.forEach(function (project) {
-        project.hidden = !(filter === 'all' || project.getAttribute('data-cat') === filter);
-      });
+      setFilter(chip.getAttribute('data-filter'));
     });
   });
 
-  /* Client feedback: infinite marquee + lightbox */
-  var feedbackTrack = document.getElementById('feedbackTrack');
-  var feedbackSet = feedbackTrack ? feedbackTrack.querySelector('.feedback-set') : null;
-  var feedbackCards = feedbackSet
-    ? Array.prototype.slice.call(feedbackSet.querySelectorAll('.feedback-card'))
-    : [];
+  document.querySelectorAll('[data-filter-link]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      setFilter(link.getAttribute('data-filter-link'));
+    });
+  });
+
+  var lightboxTriggers = Array.prototype.slice.call(document.querySelectorAll('.lightbox-trigger'));
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxClose = document.getElementById('lightboxClose');
@@ -107,24 +89,14 @@
   var currentIndex = 0;
   var lastFocused = null;
 
-  if (feedbackSet && feedbackTrack) {
-    var feedbackClone = feedbackSet.cloneNode(true);
-    feedbackClone.classList.add('feedback-set-clone');
-    feedbackClone.setAttribute('aria-hidden', 'true');
-    feedbackClone.querySelectorAll('button').forEach(function (button) {
-      button.setAttribute('tabindex', '-1');
-    });
-    feedbackTrack.appendChild(feedbackClone);
-    feedbackTrack.classList.add('is-running');
-  }
-
   function openLightbox(index) {
-    if (!feedbackCards.length) return;
-    currentIndex = (index + feedbackCards.length) % feedbackCards.length;
-    var card = feedbackCards[currentIndex];
-    var image = card.querySelector('img');
-    lightboxImg.src = card.getAttribute('data-full');
-    lightboxImg.alt = image ? image.alt : 'Client feedback screenshot';
+    if (!lightboxTriggers.length) return;
+    currentIndex = (index + lightboxTriggers.length) % lightboxTriggers.length;
+    var trigger = lightboxTriggers[currentIndex];
+    var card = trigger.closest('.project-card, .feedback-card');
+    var image = trigger.querySelector('img') || (card && card.querySelector('img'));
+    lightboxImg.src = image ? (image.currentSrc || image.src) : trigger.getAttribute('data-full');
+    lightboxImg.alt = image ? image.alt : 'Preview';
     lightbox.hidden = false;
     document.body.classList.add('lightbox-open');
     lightboxClose.focus();
@@ -137,16 +109,15 @@
     if (lastFocused) lastFocused.focus();
   }
 
-  if (feedbackTrack && feedbackCards.length) {
-    feedbackTrack.addEventListener('click', function (e) {
-      var card = e.target.closest('.feedback-card');
-      if (!card) return;
-      var index = Array.prototype.indexOf.call(card.parentElement.children, card);
-      if (index < 0 || index >= feedbackCards.length) return;
-      lastFocused = card;
-      openLightbox(index);
-    });
-  }
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('.lightbox-trigger');
+    if (!trigger) return;
+    e.preventDefault();
+    var index = lightboxTriggers.indexOf(trigger);
+    if (index < 0) return;
+    lastFocused = trigger;
+    openLightbox(index);
+  });
 
   if (lightbox) {
     lightboxClose.addEventListener('click', closeLightbox);
@@ -163,7 +134,6 @@
     });
   }
 
-  /* Contact form: sends through Formspree */
   var form = document.getElementById('contactForm');
   var msg = document.getElementById('formMsg');
   var submitBtn = form.querySelector('button[type="submit"]');
