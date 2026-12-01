@@ -53,24 +53,77 @@
     });
   }
 
-  var chips = document.querySelectorAll('.chip');
+  var filterChips = document.querySelectorAll('.filters .chip');
+  var subfilterChips = document.querySelectorAll('.subfilters .chip');
+  var canvaSubfilters = document.getElementById('canvaSubfilters');
+  var filterEmpty = document.getElementById('filterEmpty');
+  var projectGrid = document.getElementById('projectGrid');
   var projects = document.querySelectorAll('.project-card');
+  var activeFilter = 'all';
+  var activeSub = 'all';
 
-  function setFilter(filter) {
+  function updateChipState(chips, attribute, value) {
     chips.forEach(function (chip) {
-      var isOn = chip.getAttribute('data-filter') === filter;
+      var isOn = chip.getAttribute(attribute) === value;
       chip.classList.toggle('is-on', isOn);
       chip.setAttribute('aria-pressed', String(isOn));
     });
-
-    projects.forEach(function (project) {
-      project.hidden = !(filter === 'all' || project.getAttribute('data-cat') === filter);
-    });
   }
 
-  chips.forEach(function (chip) {
+  function applyVisibility() {
+    var visible = 0;
+
+    projects.forEach(function (project) {
+      var category = project.getAttribute('data-cat');
+      var isCta = category === 'cta';
+      var categoryMatches = isCta ? activeFilter === 'all' :
+        activeFilter === 'all' || category === activeFilter;
+      var subMatches = activeFilter !== 'canva' || activeSub === 'all' ||
+        project.getAttribute('data-sub') === activeSub;
+      var show = categoryMatches && subMatches;
+      project.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (!filterEmpty) return;
+    filterEmpty.hidden = visible > 0;
+
+    if (visible > 0) {
+      filterEmpty.textContent = '';
+    } else if (activeFilter === 'resume') {
+      filterEmpty.textContent = 'Resume and CV samples are being prepared. They will appear here once a real sample is available.';
+    } else if (activeFilter === 'canva' && activeSub !== 'all') {
+      filterEmpty.textContent = 'No verified samples in this Canva subcategory yet. Designs will be filed here once they are identified.';
+    } else {
+      filterEmpty.textContent = 'No verified samples in this view yet. New work will be added as it is ready.';
+    }
+  }
+
+  function setFilter(filter) {
+    activeFilter = filter;
+    if (filter !== 'canva') activeSub = 'all';
+    updateChipState(filterChips, 'data-filter', filter);
+    updateChipState(subfilterChips, 'data-subfilter', activeSub);
+    if (canvaSubfilters) canvaSubfilters.hidden = filter !== 'canva';
+    if (projectGrid) projectGrid.classList.toggle('is-filtered', filter !== 'all');
+    applyVisibility();
+  }
+
+  function setSubfilter(sub) {
+    activeSub = sub;
+    updateChipState(subfilterChips, 'data-subfilter', sub);
+    applyVisibility();
+  }
+
+  filterChips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       setFilter(chip.getAttribute('data-filter'));
+    });
+  });
+
+  subfilterChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      setSubfilter(chip.getAttribute('data-subfilter'));
     });
   });
 
