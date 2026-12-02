@@ -82,6 +82,53 @@
     });
   });
 
+  var feedbackTrack = document.getElementById('feedbackTrack');
+  if (feedbackTrack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var feedbackPaused = false;
+    var feedbackLast = 0;
+    var feedbackResumeTimer = 0;
+
+    function autoScrollFeedback(now) {
+      if (!feedbackLast) feedbackLast = now;
+      var elapsed = Math.min(now - feedbackLast, 64);
+      feedbackLast = now;
+
+      if (!feedbackPaused && !document.hidden) {
+        var maxScroll = feedbackTrack.scrollWidth - feedbackTrack.clientWidth;
+        if (maxScroll > 4) {
+          feedbackTrack.scrollLeft += elapsed * 0.03;
+          if (feedbackTrack.scrollLeft >= maxScroll - 1) feedbackTrack.scrollLeft = 0;
+        }
+      }
+      requestAnimationFrame(autoScrollFeedback);
+    }
+
+    function pauseFeedbackScroll() {
+      window.clearTimeout(feedbackResumeTimer);
+      feedbackPaused = true;
+    }
+
+    function resumeFeedbackScroll() {
+      feedbackPaused = false;
+      feedbackLast = 0;
+    }
+
+    feedbackTrack.addEventListener('mouseenter', pauseFeedbackScroll);
+    feedbackTrack.addEventListener('mouseleave', resumeFeedbackScroll);
+    feedbackTrack.addEventListener('focusin', pauseFeedbackScroll);
+    feedbackTrack.addEventListener('focusout', function () {
+      feedbackResumeTimer = window.setTimeout(function () {
+        if (!feedbackTrack.contains(document.activeElement)) resumeFeedbackScroll();
+      }, 0);
+    });
+    feedbackTrack.addEventListener('touchstart', pauseFeedbackScroll, { passive: true });
+    feedbackTrack.addEventListener('touchend', function () {
+      feedbackResumeTimer = window.setTimeout(resumeFeedbackScroll, 1400);
+    }, { passive: true });
+
+    requestAnimationFrame(autoScrollFeedback);
+  }
+
   var lightboxTriggers = Array.prototype.slice.call(document.querySelectorAll('.lightbox-trigger'));
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');

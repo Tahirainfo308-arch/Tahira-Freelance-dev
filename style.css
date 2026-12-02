@@ -159,15 +159,32 @@ h1,h2,h3,h4,h5,h6,.logo-text{color:var(--emerald)}
 .btn-whatsapp:hover{background:linear-gradient(135deg,#0E6F64,#1EBE59)}
 
 .work-collage{
+  position:relative;isolation:isolate;
   max-width:460px;width:100%;margin-inline:auto;padding:14px;
   background:var(--white);border:1px solid var(--line);border-radius:6px;
   box-shadow:0 26px 54px -30px rgba(6,78,59,.55);
 }
-.hero-photo{margin:0;overflow:hidden;border-radius:4px;background:var(--mint)}
+.work-collage::before{
+  content:"";position:absolute;inset:-10px;z-index:-1;border-radius:24px;
+  background:conic-gradient(from 0deg,var(--emerald),var(--sage),var(--mint),var(--emerald-bright),var(--emerald));
+  animation:photoRing 10s linear infinite;filter:blur(12px);opacity:.62;
+}
+.work-collage::after{
+  content:"";position:absolute;inset:-22px;z-index:-2;border-radius:28px;
+  background:radial-gradient(circle,rgba(37,211,102,.24),rgba(6,78,59,.08) 46%,transparent 70%);
+  animation:photoGlow 4.5s ease-in-out infinite alternate;
+}
+.hero-photo{
+  position:relative;z-index:1;margin:0;overflow:hidden;border-radius:4px;
+  background:var(--mint);animation:photoFloat 6s ease-in-out infinite alternate;
+}
 .hero-photo img{
   width:100%;height:clamp(260px,34vw,360px);
   object-fit:cover;object-position:center 30%;border-radius:4px;
 }
+@keyframes photoRing{to{transform:rotate(1turn)}}
+@keyframes photoGlow{from{opacity:.45;transform:scale(.97)}to{opacity:.85;transform:scale(1.04)}}
+@keyframes photoFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 .hero-photo figcaption{display:flex;flex-direction:column;gap:3px;padding:14px 4px 2px}
 .hero-photo-name{font:600 1.2rem var(--display);color:var(--emerald)}
 .hero-photo-role{
@@ -195,16 +212,6 @@ h1,h2,h3,h4,h5,h6,.logo-text{color:var(--emerald)}
 }
 .strip-inner span{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .strip-inner i{color:var(--gold);font-style:normal;font-size:.7rem}
-
-.trust{padding:clamp(56px,7vw,88px) 0;border-bottom:1px solid var(--line)}
-.trust-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,64px);align-items:center}
-.trust h2{font:500 var(--fs-h2)/1.08 var(--display);letter-spacing:-.02em;margin-top:14px}
-.trust h2 em{font-style:italic;font-weight:400;color:var(--sage)}
-.trust-copy > p:not(.kicker){max-width:34rem;margin:18px 0 22px;color:var(--muted);font-size:.95rem}
-.trust-reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.trust-reviews a{display:block;border:1px solid var(--line);background:var(--surface);padding:6px}
-.trust-reviews img{width:100%;height:auto}
-.trust-reviews a:hover{border-color:var(--terracotta)}
 
 /* ---------- shared section ---------- */
 .section{padding:var(--space-section) 0}
@@ -403,18 +410,21 @@ button.project-media{width:100%;border:0;text-align:left;color:inherit;font:inhe
 
 /* ---------- feedback ---------- */
 .feedback-grid{
-  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
-  padding:4px 4px 16px;margin:0 -4px;
+  display:flex;gap:16px;overflow-x:auto;
+  padding:14px 4px 22px;margin:0 -4px;
   scrollbar-width:thin;scrollbar-color:var(--emerald) var(--mint);
 }
 .feedback-card{
-  flex:0 0 clamp(220px,26vw,320px);scroll-snap-align:start;
+  position:relative;z-index:1;flex:0 0 clamp(220px,26vw,320px);
   display:block;padding:8px;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  cursor:zoom-in;transition:border-color .2s ease,transform .2s ease;
+  cursor:zoom-in;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
 }
 .feedback-card img{width:100%;height:auto}
-.feedback-card:hover{border-color:var(--emerald);transform:translateY(-3px)}
+.feedback-card:hover,.feedback-card:focus-visible{
+  z-index:2;border-color:var(--emerald);transform:translateY(-3px) scale(1.045);
+  box-shadow:0 20px 38px -26px rgba(6,78,59,.65);
+}
 .feedback-hint{margin-top:18px;font-size:.82rem;color:var(--muted)}
 .feedback-linkedin{margin-top:8px;font-size:.86rem;font-weight:600}
 .feedback-linkedin a{color:var(--emerald);border-bottom:1px solid transparent}
@@ -522,7 +532,7 @@ body.lightbox-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition-duration:.01ms!important}
-  .project-card{animation:none}
+  .project-card,.work-collage::before,.work-collage::after,.hero-photo{animation:none}
 }
 
 /* ---------- responsive ---------- */
@@ -591,8 +601,6 @@ body.lightbox-open{overflow:hidden}
   .service-grid{grid-template-columns:1fr}
   .service-card,.service-card--powerpoint,.service-card--canva,.service-card--resume{grid-column:auto}
   .service-card--canva .service-list{columns:1}
-  .trust-grid{grid-template-columns:1fr}
-  .trust-reviews{grid-template-columns:repeat(2,1fr)}
   .project-grid{grid-template-columns:1fr;gap:20px}
   .project-body{padding:22px}
   .feedback-card{flex-basis:78vw}
