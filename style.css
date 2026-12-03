@@ -409,8 +409,9 @@ button.project-media{width:100%;border:0;text-align:left;color:inherit;font:inhe
 .feedback-grid{
   display:flex;gap:16px;overflow-x:auto;
   padding:14px 4px 22px;margin:0 -4px;
-  scrollbar-width:thin;scrollbar-color:var(--emerald) var(--mint);
+  scrollbar-width:none;-ms-overflow-style:none;
 }
+.feedback-grid::-webkit-scrollbar{display:none}
 .feedback-card{
   position:relative;z-index:1;flex:0 0 clamp(220px,26vw,320px);
   display:block;padding:8px;
