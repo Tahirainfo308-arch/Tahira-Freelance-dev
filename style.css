@@ -276,7 +276,6 @@ h1,h2,h3,h4,h5,h6,.logo-text{color:var(--emerald)}
 .service-card--powerpoint{border-top-color:var(--gold)}
 .service-card--canva{border-top-color:var(--charcoal)}
 .service-card--resume{border-top-color:var(--terracotta)}
-.service-card--canva,.service-card--resume{grid-column:span 3}
 .service-icon{
   display:grid;place-items:center;width:46px;height:46px;margin-bottom:18px;
   color:var(--terracotta);background:var(--ivory);
@@ -294,8 +293,6 @@ h1,h2,h3,h4,h5,h6,.logo-text{color:var(--emerald)}
 .service-list{display:grid;gap:7px;flex:1;margin:20px 0 24px;color:var(--ink);font-size:.86rem}
 .service-list li{position:relative;padding-left:16px;line-height:1.5}
 .service-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--gold)}
-.service-card--canva .service-list{display:block;columns:2;column-gap:26px}
-.service-card--canva .service-list li{break-inside:avoid;margin-bottom:7px}
 .service-link{
   display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;
   font-size:.82rem;font-weight:600;color:var(--terracotta);
@@ -471,8 +468,8 @@ body.lightbox-open{overflow:hidden}
 /* ---------- contact ---------- */
 .contact{padding-bottom:0}
 .contact-card{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:clamp(36px,5vw,64px);
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:clamp(36px,5vw,64px);align-items:start;
   padding:clamp(32px,5vw,64px);
   background:linear-gradient(135deg,var(--emerald-deep),var(--emerald-bright));
   color:var(--white);border:1px solid var(--emerald);border-radius:var(--radius);
@@ -486,7 +483,30 @@ body.lightbox-open{overflow:hidden}
   border-bottom:1px solid rgba(248,245,237,.35);padding-bottom:2px;
 }
 .contact-lines a:hover{color:var(--gold);border-bottom-color:var(--gold)}
-.contact-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.contact-options{display:grid;gap:10px;margin-top:26px}
+.contact-option{
+  display:flex;align-items:center;gap:13px;padding:13px 15px;
+  border:1px solid rgba(248,245,237,.26);border-radius:14px;
+  background:rgba(248,245,237,.05);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.contact-option:hover{background:rgba(231,205,143,.1);border-color:rgba(231,205,143,.55);transform:translateX(2px)}
+.contact-option-icon{
+  display:grid;place-items:center;width:40px;height:40px;flex:none;
+  color:var(--gold-light);background:rgba(231,205,143,.12);
+  border:1px solid rgba(231,205,143,.25);border-radius:12px;
+}
+.contact-option--whatsapp .contact-option-icon{
+  color:#A7F3D0;background:rgba(18,140,126,.26);border-color:rgba(37,211,102,.3);
+}
+.contact-option-copy{display:grid;gap:2px;min-width:0}
+.contact-option-copy strong{
+  font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(248,245,237,.68);
+}
+.contact-option-copy span{font-size:.9rem;line-height:1.45;color:var(--ivory);overflow-wrap:anywhere}
+
+.contact-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .contact-socials a{
   display:inline-flex;align-items:center;gap:8px;
   font-size:.82rem;font-weight:600;color:var(--ivory);
@@ -497,7 +517,7 @@ body.lightbox-open{overflow:hidden}
 .contact-socials a.contact-whatsapp:hover{background:#128C7E;color:var(--white);border-color:#128C7E}
 .contact-socials svg{flex:none}
 
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
 .form label{
   display:grid;gap:7px;
   font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
@@ -508,11 +528,12 @@ body.lightbox-open{overflow:hidden}
   width:100%;font:400 .95rem var(--body);color:var(--ink);
   text-transform:none;letter-spacing:normal;
   background:var(--surface);border:1px solid transparent;
-  border-radius:var(--radius);padding:13px 15px;resize:vertical;
+  border-radius:var(--radius);padding:14px 16px;resize:vertical;
 }
 .form input:focus,.form textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
 .form [aria-invalid="true"]{border-color:var(--terracotta)}
-.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
+.form-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:4px}
+.form .btn{min-width:180px}
 .form-msg{font-size:.85rem;line-height:1.5;color:var(--on-dark);max-width:24rem}
 .form-msg.err{color:var(--white);font-weight:700}
 .form-msg.ok{color:var(--sage);font-weight:700}
@@ -581,6 +602,8 @@ body.lightbox-open{overflow:hidden}
   .split{grid-template-columns:1fr;gap:36px}
   .split .section-head{position:static;margin-bottom:4px}
   .timeline{gap:38px}
+
+  .contact-card{grid-template-columns:1fr}
 }
 
 @media (max-width:680px){
@@ -600,7 +623,6 @@ body.lightbox-open{overflow:hidden}
   .strip-inner{justify-content:flex-start}
   .service-grid{grid-template-columns:1fr}
   .service-card,.service-card--powerpoint,.service-card--canva,.service-card--resume{grid-column:auto}
-  .service-card--canva .service-list{columns:1}
   .project-grid{grid-template-columns:1fr;gap:20px}
   .project-body{padding:22px}
   .feedback-card{flex-basis:78vw}
@@ -610,6 +632,8 @@ body.lightbox-open{overflow:hidden}
 
   .contact-card{grid-template-columns:1fr}
   .form{grid-template-columns:1fr}
+  .form-row .btn{width:100%}
+  .form-msg{max-width:none}
   .contact h2{font-size:clamp(1.8rem,7vw,2.4rem)}
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
