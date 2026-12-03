@@ -288,7 +288,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 #contact .form-msg.ok{color:var(--gold-light)}
 
 .lightbox-close,.lightbox-nav{border-radius:50%}
-.footer-inner{line-height:1.7}
+.footer-inner{line-height:1.7;color:rgba(248,245,237,.82)}
+.footer strong{color:#F8F5ED}
 .footer-links a{text-underline-offset:3px}
 
 @media (max-width:900px){
