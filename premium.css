@@ -70,10 +70,13 @@
   animation:none;opacity:1;
 }
 .hero-photo{border-radius:18px;box-shadow:0 24px 50px -28px rgba(0,0,0,.6);animation:none}
-.hero-photo img{border-radius:18px;animation:none}
-.hero-photo figcaption{padding:16px 6px 4px}
-.hero-photo-name{color:var(--gold-light)}
-.hero-photo-role{color:rgba(248,245,237,.78)}
+.hero-photo img{border-radius:18px 18px 0 0;animation:none}
+.hero-photo figcaption{
+  background:rgba(248,245,237,.97);padding:16px 18px;
+  border-top:1px solid rgba(198,161,91,.28);
+}
+.hero-photo-name{color:#04382B}
+.hero-photo-role{color:#6B5320;font-weight:600}
 
 .hero-stats{
   gap:20px;border:0;padding:34px 0 0;
