@@ -470,7 +470,36 @@ button.project-media{width:100%;border:0;text-align:left;color:inherit;font:inhe
 .lightbox-close{position:absolute;top:18px;right:22px}
 body.lightbox-open{overflow:hidden}
 
-/* ---------- timelines ---------- */
+/* ---------- experience / education cards ---------- */
+.info-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.info-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 24px 22px;box-shadow:0 14px 30px -28px rgba(6,78,59,.45);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.info-card:hover{transform:translateY(-3px);box-shadow:0 20px 36px -28px rgba(6,78,59,.45);border-color:var(--line-strong)}
+.info-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--sage-strong);background:rgba(6,78,59,.05);
+  border:1px solid rgba(6,78,59,.1);padding:7px 12px;border-radius:999px;margin-bottom:16px;
+}
+.info-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.info-title{font-family:var(--display);font-size:clamp(1.15rem,1.55vw,1.4rem);font-weight:600;line-height:1.25;color:var(--emerald);margin-bottom:6px}
+.info-meta{color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.55}
+.info-location{color:var(--muted);font-size:.88rem;line-height:1.6;margin-top:4px}
+.info-list{display:grid;gap:9px;margin-top:14px;color:var(--muted);font-size:.9rem;line-height:1.65}
+.info-list li{position:relative;padding-left:16px}
+.info-list li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.info-card-top{display:flex;gap:14px;align-items:flex-start}
+.info-icon{
+  display:grid;place-items:center;width:42px;height:42px;flex:none;margin-top:2px;
+  color:var(--emerald);background:linear-gradient(180deg,#F8F5ED,#EEF3EA);
+  border:1px solid rgba(6,78,59,.12);border-radius:12px;
+}
+.info-icon svg{display:block}
+
+/* ---------- timelines (legacy) ---------- */
 .split{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(36px,6vw,80px);align-items:start}
 .split .section-head{position:sticky;top:118px;margin-bottom:0}
 .timeline{display:grid;gap:44px;border-left:1px solid var(--gold);padding-left:36px}

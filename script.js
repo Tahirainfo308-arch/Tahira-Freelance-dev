@@ -67,7 +67,7 @@
     projects.forEach(function (project) {
       var category = project.getAttribute('data-cat');
       var isCta = category === 'cta';
-      var show = filter === 'all' ? true : (category === filter);
+      var show = filter === 'all' ? true : (category === filter || isCta);
       project.hidden = !show;
       if (show && !isCta) visibleCount++;
     });
