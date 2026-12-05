@@ -258,6 +258,24 @@ h1 em,h2 em,h3 em{font-style:normal}
 .about-web .kicker{color:var(--sage-strong)}
 .about-web p:not(.kicker){margin:10px 0 14px;color:var(--muted);font-size:.92rem;line-height:1.65}
 
+.about-highlights{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.about-pill{
+  display:inline-flex;align-items:center;padding:8px 14px;
+  font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--emerald);
+  background:var(--white);border:1px solid var(--line);border-radius:999px;
+}
+.about-strengths{display:grid;gap:12px;margin:12px 0 16px;color:var(--muted);font-size:.92rem;line-height:1.65}
+.about-strengths li{position:relative;padding-left:16px}
+.about-strengths li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.about-strengths strong{color:var(--ink)}
+.project-desc{color:var(--muted);font-size:.88rem;line-height:1.65;margin-top:-2px}
+.portfolio-note{margin-top:22px;color:var(--muted);font-size:.9rem;line-height:1.7}
+.portfolio-note[hidden]{display:none !important}
+.inline-link{color:var(--terracotta);font-weight:600;border-bottom:1px solid transparent}
+.inline-link:hover{border-bottom-color:var(--terracotta)}
+.form-title{grid-column:1/-1;font-size:1rem;font-weight:600;color:var(--ivory);margin-bottom:4px;letter-spacing:.01em;text-transform:none}
+.contact-availability{margin-top:22px;font-size:.88rem;color:rgba(248,245,237,.78);line-height:1.7}
+
 /* ---------- services ---------- */
 .service-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .service-card{
@@ -272,6 +290,9 @@ h1 em,h2 em,h3 em{font-style:normal}
 .service-card--powerpoint{border-top-color:var(--gold)}
 .service-card--canva{border-top-color:var(--charcoal)}
 .service-card--resume{border-top-color:var(--terracotta)}
+.service-card--admin{border-top-color:var(--sage-strong)}
+.service-card--data{border-top-color:var(--gold)}
+.service-card--workspace{border-top-color:var(--emerald-bright)}
 .service-icon{
   display:grid;place-items:center;width:46px;height:46px;margin-bottom:18px;
   color:var(--terracotta);background:var(--ivory);
@@ -283,6 +304,9 @@ h1 em,h2 em,h3 em{font-style:normal}
 .service-card--powerpoint .service-icon{color:var(--gold)}
 .service-card--canva .service-icon{color:var(--terracotta)}
 .service-card--resume .service-icon{color:var(--charcoal)}
+.service-card--admin .service-icon{color:var(--sage-strong)}
+.service-card--data .service-icon{color:var(--gold)}
+.service-card--workspace .service-icon{color:var(--emerald-bright)}
 .service-index{display:block;font-family:var(--display);font-size:.86rem;color:var(--gold);margin-bottom:10px}
 .service-card h3{font-family:var(--display);font-size:var(--fs-h3);font-weight:500;line-height:1.2;margin-bottom:10px}
 .service-copy{color:var(--muted);font-size:.92rem;line-height:1.7}
@@ -394,6 +418,7 @@ button.project-media{width:100%;border:0;text-align:left;color:inherit;font:inhe
 .project-card--cta:hover{transform:none;box-shadow:none;border-color:var(--emerald)}
 .cta-inner{max-width:620px}
 .project-card--cta .kicker{color:var(--mint)}
+.project-cta-copy{color:rgba(248,245,237,.86);font-size:.96rem;line-height:1.7;margin:-6px 0 20px;max-width:34rem}
 .project-card--cta h3{
   font-family:var(--display);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:600;
   line-height:1.1;margin:8px 0 20px;color:var(--white);

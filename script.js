@@ -63,11 +63,17 @@
       chip.setAttribute('aria-pressed', String(isOn));
     });
 
+    var visibleCount = 0;
     projects.forEach(function (project) {
       var category = project.getAttribute('data-cat');
-      var show = filter === 'all' || (filter !== 'cta' && category === filter);
+      var isCta = category === 'cta';
+      var show = filter === 'all' ? true : (category === filter);
       project.hidden = !show;
+      if (show && !isCta) visibleCount++;
     });
+
+    var emptyNote = document.getElementById('portfolioEmpty');
+    if (emptyNote) emptyNote.hidden = !(filter !== 'all' && visibleCount === 0);
   }
 
   filterChips.forEach(function (chip) {

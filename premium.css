@@ -117,6 +117,12 @@
   border-radius:18px;border:1px solid rgba(6,78,59,.1);
   box-shadow:var(--shadow-soft);
 }
+.service-card{min-height:100%}
+.about-pill{background:linear-gradient(180deg,#fff,#F8F5ED);border-color:rgba(198,161,91,.28);color:#5E4717}
+.project-desc{color:#55655C}
+.contact-availability{color:rgba(248,245,237,.78)}
+.form-title{color:#F8F5ED;font-family:var(--display);font-size:1.35rem;font-weight:500;margin-bottom:6px}
+.portfolio-note .inline-link{color:var(--gold-deep)}
 .project-card{position:relative}
 .service-card{border-top:1px solid rgba(6,78,59,.1);overflow:hidden}
 .service-card::before,.project-card::before,.feedback-card::before{
