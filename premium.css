@@ -145,6 +145,8 @@
 .service-list li::before{background:var(--gold-grad)}
 .service-link,.link-arrow,.feedback-linkedin a{color:var(--gold-deep)}
 .service-link:hover,.link-arrow:hover{border-bottom-color:var(--gold-deep)}
+.feedback-actions .btn-line{color:var(--gold-deep);border-color:rgba(6,78,59,.35);background:transparent}
+.feedback-actions .btn-line:hover{background:rgba(6,78,59,.06);color:#04382B;border-color:var(--emerald)}
 
 .project-media{background:linear-gradient(180deg,#FFFFFF,#F7F3E8)}
 .project-media img{transition:transform .45s ease}

@@ -448,6 +448,9 @@ button.project-media{width:100%;border:0;text-align:left;color:inherit;font:inhe
 .feedback-linkedin{margin-top:8px;font-size:.86rem;font-weight:600}
 .feedback-linkedin a{color:var(--emerald);border-bottom:1px solid transparent}
 .feedback-linkedin a:hover{border-bottom-color:var(--emerald)}
+.feedback-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.feedback-actions .btn-line{color:var(--emerald);border-color:var(--emerald)}
+.feedback-actions .btn-line:hover{background:var(--emerald);color:var(--white)}
 
 .lightbox{
   position:fixed;inset:0;z-index:200;
