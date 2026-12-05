@@ -323,17 +323,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   #contact .form{padding:20px}
 }
 @media (max-width:680px){
-  .stat,.stat + .stat{padding:20px;border:1px solid rgba(231,205,143,.22);border-bottom:1px solid rgba(231,205,143,.22)}
+  .primary-nav{background:rgba(248,245,237,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hero-stats{gap:12px}
+  .stat,.stat + .stat{padding:18px 16px;border:1px solid rgba(231,205,143,.22);background:rgba(248,245,237,.08)}
   .stat:last-child{border-bottom:1px solid rgba(231,205,143,.22)}
-  .work-collage{padding:14px}
+  .work-collage{padding:10px}
   .filters{gap:8px;margin-bottom:24px}
-  .chip{padding:9px 15px;font-size:.7rem}
+  .chip{padding:9px 12px;font-size:.68rem}
   #projects .project-grid{gap:18px}
   #projects .project-body{padding:20px}
-  #contact .contact-card{padding:26px 20px;border-radius:20px}
+  #projects .project-media img{padding:8px}
+  #contact .contact-card{padding:24px 18px;border-radius:20px}
   #contact .contact-option{padding:12px;border-radius:12px}
   #contact .contact-option-icon{width:36px;height:36px;border-radius:10px}
   #contact .form{padding:16px;border-radius:16px}
+}
+@media (max-width:420px){
+  #contact .contact-card{padding:20px 16px}
+  #contact .form{padding:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .reveal,.reveal.is-visible{opacity:1;transform:none;transition:none}
