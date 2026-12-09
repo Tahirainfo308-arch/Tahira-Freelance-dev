@@ -5,11 +5,7 @@
   var navToggle = document.getElementById('navToggle');
   var nav = document.getElementById('primaryNav');
 
-  function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 12);
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  // Header remains in normal flow (no scroll-sticky behavior).
 
   function closeNav() {
     nav.classList.remove('is-open');
