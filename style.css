@@ -32,7 +32,7 @@
   --fs-lead:1rem;
   --fs-h3:clamp(1.3rem,1.9vw,1.6rem);
   --fs-h2:clamp(1.9rem,3.6vw,3rem);
-  --fs-h1:clamp(2.1rem,4.2vw,3.6rem);
+  --fs-h1:clamp(2rem,3.8vw,3.25rem);
 
   --space-1:.5rem;
   --space-2:.75rem;
@@ -273,12 +273,17 @@ h1 em,h2 em,h3 em{font-style:normal}
 .about-strengths li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--gold);border-radius:50%}
 .about-strengths strong{color:var(--ink)}
 .project-desc{color:var(--muted);font-size:.88rem;line-height:1.65;margin-top:-2px}
+.project-meta{color:var(--muted);font-size:.8rem;line-height:1.65}
+.project-meta strong{color:var(--ink);font-weight:600}
+.project-sample{position:absolute;right:12px;top:12px;background:rgba(248,245,237,.96);color:var(--emerald);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:var(--radius);border:1px solid rgba(6,78,59,.14)}
 .portfolio-note{margin-top:22px;color:var(--muted);font-size:.9rem;line-height:1.7}
 .portfolio-note[hidden]{display:none !important}
 .inline-link{color:var(--terracotta);font-weight:600;border-bottom:1px solid transparent}
 .inline-link:hover{border-bottom-color:var(--terracotta)}
 .form-title{grid-column:1/-1;font-size:1rem;font-weight:600;color:var(--ivory);margin-bottom:4px;letter-spacing:.01em;text-transform:none}
 .contact-availability{margin-top:22px;font-size:.88rem;color:rgba(248,245,237,.78);line-height:1.7}
+.contact-resume{margin-top:16px;border-color:rgba(248,245,237,.55);color:var(--ivory)}
+.contact-resume:hover{background:rgba(248,245,237,.1);color:var(--white)}
 
 /* ---------- services ---------- */
 .service-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
