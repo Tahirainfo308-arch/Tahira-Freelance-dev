@@ -132,11 +132,23 @@ h1 em,h2 em,h3 em{font-style:normal}
 .mark{display:inline-block;width:8px;height:8px;flex:none;background:var(--emerald-bright)}
 .mark-terracotta{background:var(--terracotta)}
 .hero h1{
-  font:600 var(--fs-h1)/1.06 var(--display);
-  letter-spacing:-.025em;margin:16px 0 20px;max-width:14em;
+  font:600 var(--fs-h1)/1.08 var(--display);
+  letter-spacing:-.025em;margin:16px 0 18px;max-width:14.5em;
   overflow-wrap:normal;
 }
 .hero h1 em{font-style:normal;font-weight:400;color:var(--emerald-bright)}
+.hero-hook{max-width:13.5em}
+.hero-subtitle{
+  font-size:clamp(.78rem,1.05vw,.92rem);
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--emerald);
+  line-height:1.85;
+  margin:-4px 0 18px;
+  max-width:52rem;
+}
+.hero-subtitle span{color:var(--gold);margin:0 6px;font-weight:600}
 .hero-lead{max-width:34rem;color:var(--charcoal);font-size:var(--fs-lead);line-height:1.65}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-note{margin-top:24px;font-size:.84rem;color:var(--muted)}
@@ -275,7 +287,6 @@ h1 em,h2 em,h3 em{font-style:normal}
 .project-desc{color:var(--muted);font-size:.88rem;line-height:1.65;margin-top:-2px}
 .project-meta{color:var(--muted);font-size:.8rem;line-height:1.65}
 .project-meta strong{color:var(--ink);font-weight:600}
-.project-sample{position:absolute;right:12px;top:12px;background:rgba(248,245,237,.96);color:var(--emerald);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:var(--radius);border:1px solid rgba(6,78,59,.14)}
 .portfolio-note{margin-top:22px;color:var(--muted);font-size:.9rem;line-height:1.7}
 .portfolio-note[hidden]{display:none !important}
 .inline-link{color:var(--terracotta);font-weight:600;border-bottom:1px solid transparent}

@@ -152,7 +152,6 @@
 .project-media img{transition:transform .45s ease}
 .project-card:hover .project-media img{transform:scale(1.045)}
 .project-badge{background:var(--gold-grad);color:#04382B}
-.project-sample{background:rgba(248,245,237,.96);color:#5E4717;border:1px solid rgba(198,161,91,.35)}
 .project-meta{color:#55665D}
 .project-meta strong{color:#24362E}
 .contact-resume{border-color:rgba(231,205,143,.55);color:#F8F5ED}
@@ -354,4 +353,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 @media (prefers-reduced-motion:reduce){
   .reveal,.reveal.is-visible{opacity:1;transform:none;transition:none}
+}
+
+
+/* Hero hook/subtitle refinement */
+body .hero-subtitle{color:#E7CD8F;font-size:clamp(.76rem,1.02vw,.9rem);font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.85;margin:-4px 0 18px;max-width:52rem}
+body .hero-subtitle span{color:rgba(231,205,143,.55);margin:0 6px}
+body .hero-hook{max-width:13.5em}
+@media (max-width:640px){
+  body .hero-subtitle{letter-spacing:.1em;font-size:.74rem;line-height:1.9}
+  body .hero-hook{max-width:none}
 }
