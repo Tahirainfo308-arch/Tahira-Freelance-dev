@@ -182,6 +182,12 @@
 .info-meta{color:#5A6A62}
 .info-icon{background:linear-gradient(180deg,#F8F5ED,#EFE5CC);border-color:rgba(198,161,91,.28);color:var(--gold-deep)}
 
+.tool-card{border-radius:18px;border:1px solid rgba(6,78,59,.1);box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.tool-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--gold-line);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.tool-card:hover::before,.tool-card:focus-within::before{transform:scaleX(1)}
+.tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:rgba(198,161,91,.28)}
+.tool-tag{background:linear-gradient(180deg,#fff,#F8F5ED);border-color:rgba(198,161,91,.25);color:#5E4717}
+
 .feedback-card{padding:10px;background:rgba(255,255,255,.92)}
 .feedback-card img{border-radius:12px}
 .feedback-hint{color:var(--muted)}
