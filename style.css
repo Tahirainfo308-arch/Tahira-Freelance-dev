@@ -73,10 +73,11 @@ h1 em,h2 em,h3 em{font-style:normal}
 
 /* ---------- header ---------- */
 .site-head{
-  position:relative;z-index:50;
+  position:sticky;top:0;z-index:50;
   background:var(--ivory);
   border-bottom:1px solid var(--line);
 }
+.site-head.is-scrolled{box-shadow:0 14px 30px -28px rgba(51,61,53,.6)}
 .head-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;position:relative}
 .logo{display:inline-flex;align-items:center;gap:11px;min-width:0}
 .logo-mark{
